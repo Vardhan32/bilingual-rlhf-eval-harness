@@ -1,0 +1,5 @@
+pytest==9.2.0
+
+# Label Studio is optional for running the export/validation scripts and tests,
+# and can be installed separately when running the annotation UI locally:
+# pip install label-studio

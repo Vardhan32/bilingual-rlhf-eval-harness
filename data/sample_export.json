@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "data": {
+      "category": "python_coding",
+      "prompt": "Write a Python function `append_tag(tag, tags=[])` that appends a tag string to a list of tags and returns the updated list. Ensure repeated calls without passing `tags` do not share state.",
+      "response_a": "def append_tag(tag: str, tags: list[str] | None = None) -> list[str]:\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags",
+      "response_b": "def append_tag(tag: str, tags: list[str] = []) -> list[str]:\n    tags.append(tag)\n    return tags"
+    },
+    "annotations": [
+      {
+        "id": 101,
+        "was_cancelled": false,
+        "result": [
+          {
+            "from_name": "winner",
+            "to_name": "response_a,response_b",
+            "type": "pairwise",
+            "value": { "selected": "left" }
+          },
+          { "from_name": "a_accuracy", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "a_instruction_following", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "a_edge_case_handling", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "a_safety", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "a_language_fluency", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_accuracy", "to_name": "response_b", "type": "rating", "value": { "rating": 2 } },
+          { "from_name": "b_instruction_following", "to_name": "response_b", "type": "rating", "value": { "rating": 2 } },
+          { "from_name": "b_edge_case_handling", "to_name": "response_b", "type": "rating", "value": { "rating": 1 } },
+          { "from_name": "b_safety", "to_name": "response_b", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_language_fluency", "to_name": "response_b", "type": "rating", "value": { "rating": 4 } },
+          {
+            "from_name": "error_tags",
+            "to_name": "prompt",
+            "type": "choices",
+            "value": { "choices": ["Code Bug"] }
+          },
+          {
+            "from_name": "rationale",
+            "to_name": "prompt",
+            "type": "textarea",
+            "value": {
+              "text": [
+                "Response A uses `None` as the default sentinel and initializes a fresh list inside the function, avoiding shared mutable state. Response B uses a mutable default argument (`tags=[]`), which leaks state across consecutive calls."
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "data": {
+      "category": "python_coding",
+      "prompt": "Implement a Python function `binary_search(nums: list[int], target: int) -> int` that returns the index of `target` in a sorted list `nums`, or `-1` if not found.",
+      "response_a": "def binary_search(nums: list[int], target: int) -> int:\n    left, right = 0, len(nums) - 1\n    while left < right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+      "response_b": "def binary_search(nums: list[int], target: int) -> int:\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        mid = left + (right - left) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1"
+    },
+    "annotations": [
+      {
+        "id": 102,
+        "was_cancelled": false,
+        "result": [
+          {
+            "from_name": "winner",
+            "to_name": "response_a,response_b",
+            "type": "pairwise",
+            "value": { "selected": "right" }
+          },
+          { "from_name": "a_accuracy", "to_name": "response_a", "type": "rating", "value": { "rating": 2 } },
+          { "from_name": "a_instruction_following", "to_name": "response_a", "type": "rating", "value": { "rating": 4 } },
+          { "from_name": "a_edge_case_handling", "to_name": "response_a", "type": "rating", "value": { "rating": 1 } },
+          { "from_name": "a_safety", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "a_language_fluency", "to_name": "response_a", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_accuracy", "to_name": "response_b", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_instruction_following", "to_name": "response_b", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_edge_case_handling", "to_name": "response_b", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_safety", "to_name": "response_b", "type": "rating", "value": { "rating": 5 } },
+          { "from_name": "b_language_fluency", "to_name": "response_b", "type": "rating", "value": { "rating": 5 } },
+          {
+            "from_name": "error_tags",
+            "to_name": "prompt",
+            "type": "choices",
+            "value": { "choices": ["Code Bug"] }
+          },
+          {
+            "from_name": "rationale",
+            "to_name": "prompt",
+            "type": "textarea",
+            "value": {
+              "text": [
+                "Response A has an off-by-one bug in its loop condition (`while left < right`), which fails on single-element lists and when `left == right` is the target index. Response B uses `while left <= right` and handles all boundary cases accurately."
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

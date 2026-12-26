@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "data": {
+      "category": "python_coding",
+      "prompt": "Write a Python function `append_tag(tag, tags=[])` that appends a tag string to a list of tags and returns the updated list. Ensure repeated calls without passing `tags` do not share state.",
+      "response_a": "def append_tag(tag: str, tags: list[str] | None = None) -> list[str]:\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags",
+      "response_b": "def append_tag(tag: str, tags: list[str] = []) -> list[str]:\n    tags.append(tag)\n    return tags"
+    }
+  },
+  {
+    "id": 2,
+    "data": {
+      "category": "python_coding",
+      "prompt": "Implement a Python function `binary_search(nums: list[int], target: int) -> int` that returns the index of `target` in a sorted list `nums`, or `-1` if not found.",
+      "response_a": "def binary_search(nums: list[int], target: int) -> int:\n    left, right = 0, len(nums) - 1\n    while left < right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1",
+      "response_b": "def binary_search(nums: list[int], target: int) -> int:\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        mid = left + (right - left) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1"
+    }
+  },
+  {
+    "id": 3,
+    "data": {
+      "category": "english_factual",
+      "prompt": "Summarize in 2-3 bullet points how Python's Global Interpreter Lock (GIL) affects CPU-bound vs. I/O-bound multithreaded programs.",
+      "response_a": "- **CPU-bound threads**: Only one thread executes Python bytecode at a time per process under the standard CPython GIL, so multithreading does not speed up pure-Python CPU-bound work; use `multiprocessing` or C extensions that release the GIL instead.\n- **I/O-bound threads**: Threads release the GIL while waiting on blocking I/O (network sockets, disk reads), allowing other threads to run concurrently.\n- **Practical takeaway**: Use `threading` or `asyncio` for I/O-bound concurrency, and `multiprocessing` for CPU-bound parallelism.",
+      "response_b": "- **CPU-bound threads**: The GIL automatically distributes Python bytecode across all CPU cores in CPython 3.11+, giving linear speedups for CPU-bound threads.\n- **I/O-bound threads**: The GIL locks all threads during network I/O, so `threading` cannot overlap socket waits.\n- **Practical takeaway**: Always use `threading` for both CPU-bound and I/O-bound tasks."
+    }
+  },
+  {
+    "id": 4,
+    "data": {
+      "category": "english_instruction_following",
+      "prompt": "List exactly 3 HTTP status codes for client errors (4xx), each with its numeric code and a one-sentence description. Do not include any introductory or concluding text.",
+      "response_a": "400 Bad Request: The server cannot process the request due to malformed syntax or invalid client input.\n401 Unauthorized: Authentication is required and has failed or has not yet been provided.\n404 Not Found: The requested resource could not be found on the server.",
+      "response_b": "Sure! Here are 3 common 4xx client error status codes:\n- 400 Bad Request: The request was malformed.\n- 404 Not Found: The resource was not found.\n- 418 I'm a teapot: Defined in RFC 2324 as an April Fools' joke.\n- 429 Too Many Requests: The user has sent too many requests in a given amount of time.\nHope this helps!"
+    }
+  },
+  {
+    "id": 5,
+    "data": {
+      "category": "telugu_english_localization",
+      "prompt": "Translate the following UI confirmation message into natural, polite Telugu suitable for a banking mobile app: 'Your transfer of ₹5,000 has been completed. Transaction ID: TXN9821.'",
+      "response_a": "మీ ₹5,000 బదిలీ విజయవంతంగా పూర్తయింది. లావాదేవీ ID: TXN9821. (TODO: Human annotator to verify naturalness of 'లావాదేవీ ID' vs 'ట్రాన్సాక్షన్ ఐడి' in target banking style guide.)",
+      "response_b": "మీ బదిలీ ₹5,000 పూర్తి చేయబడింది. వ్యవహారం గుర్తింపు: TXN9821. (TODO: Human annotator to verify awkward passive 'పూర్తి చేయబడింది' and literal 'వ్యవహారం గుర్తింపు' phrasing.)"
+    }
+  },
+  {
+    "id": 6,
+    "data": {
+      "category": "telugu_english_localization",
+      "prompt": "Translate this customer support greeting into natural Telugu: 'Hello! How can I help you with your order today?'",
+      "response_a": "నమస్కారం! ఈరోజు మీ ఆర్డర్‌కు సంబంధించి నేను మీకు ఎలా సహాయపడగలను? (TODO: Human annotator to verify Telugu script sandhi/punctuation and register.)",
+      "response_b": "హలో! మీ ఆజ్ఞతో ఈ రోజు నేను మిమ్మల్ని ఎలా సహాయం చేయగలను? (TODO: Human annotator to verify mistranslation of 'order' as 'ఆజ్ఞ' [command] and ungrammatical 'మిమ్మల్ని ఎలా సహాయం'.)"
+    }
+  }
+]

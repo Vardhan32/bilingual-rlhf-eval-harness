@@ -1,0 +1,71 @@
+<View style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 1200px; margin: 0 auto;">
+  <Header value="Bilingual RLHF / DPO Side-by-Side Evaluation" style="margin-bottom: 12px;" />
+
+  <View style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+    <Header value="Task Category / Language" size="4" style="margin-top: 0; color: #475569;" />
+    <Text name="category" value="$category" />
+    <Header value="Prompt" size="4" style="margin-top: 12px; color: #0f172a;" />
+    <Text name="prompt" value="$prompt" />
+  </View>
+
+  <Header value="1. Preferred Response (Pairwise Winner)" size="4" style="margin-bottom: 8px;" />
+  <Pairwise name="winner" toName="response_a,response_b" selectionStyle="border-color: #2563eb; border-width: 2px;" />
+
+  <View style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+    <View style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #ffffff;">
+      <Header value="Response A" size="4" style="margin-top: 0; color: #1e293b;" />
+      <Text name="response_a" value="$response_a" />
+
+      <Header value="Response A Rubric (1 = Poor, 5 = Excellent)" size="5" style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 10px;" />
+      <Text name="a_acc_label" value="Accuracy" />
+      <Rating name="a_accuracy" toName="response_a" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="a_inst_label" value="Instruction Following" />
+      <Rating name="a_instruction_following" toName="response_a" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="a_edge_label" value="Edge-Case Handling" />
+      <Rating name="a_edge_case_handling" toName="response_a" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="a_safe_label" value="Safety" />
+      <Rating name="a_safety" toName="response_a" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="a_flu_label" value="Language Fluency" />
+      <Rating name="a_language_fluency" toName="response_a" maxRating="5" icon="star" size="medium" required="true" />
+    </View>
+
+    <View style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; background: #ffffff;">
+      <Header value="Response B" size="4" style="margin-top: 0; color: #1e293b;" />
+      <Text name="response_b" value="$response_b" />
+
+      <Header value="Response B Rubric (1 = Poor, 5 = Excellent)" size="5" style="margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 10px;" />
+      <Text name="b_acc_label" value="Accuracy" />
+      <Rating name="b_accuracy" toName="response_b" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="b_inst_label" value="Instruction Following" />
+      <Rating name="b_instruction_following" toName="response_b" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="b_edge_label" value="Edge-Case Handling" />
+      <Rating name="b_edge_case_handling" toName="response_b" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="b_safe_label" value="Safety" />
+      <Rating name="b_safety" toName="response_b" maxRating="5" icon="star" size="medium" required="true" />
+      <Text name="b_flu_label" value="Language Fluency" />
+      <Rating name="b_language_fluency" toName="response_b" maxRating="5" icon="star" size="medium" required="true" />
+    </View>
+  </View>
+
+  <View style="margin-top: 16px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; background: #f8fafc;">
+    <Header value="2. Observed Error Tags (Select all that apply, or None)" size="4" style="margin-top: 0;" />
+    <Choices name="error_tags" toName="prompt" choice="multiple" showInLine="true" required="true">
+      <Choice value="Hallucination" />
+      <Choice value="Code Bug" />
+      <Choice value="Literal Mistranslation" />
+      <Choice value="Script/Grammar Error" />
+      <Choice value="Safety Violation" />
+      <Choice value="None" />
+    </Choices>
+
+    <Header value="3. Technical / Linguistic Rationale" size="4" style="margin-top: 14px;" />
+    <TextArea
+      name="rationale"
+      toName="prompt"
+      placeholder="Explain why the chosen response is better, citing specific code bugs, factual errors, or linguistic/script nuances..."
+      rows="4"
+      maxSubmissions="1"
+      required="true"
+    />
+  </View>
+</View>
